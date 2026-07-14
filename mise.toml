@@ -1,0 +1,7 @@
+[tools]
+python = "3.12"
+uv = "latest"
+
+[env]
+# Configure uv to use a specific directory for the virtual environment
+UV_PROJECT_ENVIRONMENT = "ngsvenv"

@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Jupyter
+.ipynb_checkpoints
+
+# Environments (uv project env is ngsvenv/)
+.venv
+ngsvenv/
+env/
+venv/
+ENV/
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+
+# Simulation output (regenerable)
+*.vtu
+*.pvd
+*.vtk
+*.npz
+*.vol.gz
+debug/logs/
+
+# Videos and animations
+*.mp4
+*.avi
+*.mov
+*.gif

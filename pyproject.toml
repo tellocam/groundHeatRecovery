@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "local-ngsolve-utils"
+version = "0.1.0"
+description = "Local utilities and constitutive laws for NGSolve experiments."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { file = "LICENSE" }
+authors = [{ name = "Camilo Tello" }]
+keywords = ["groundwater", "heat-transfer", "ngsolve"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: GNU Lesser General Public License v2 or later (LGPLv2+)",
+    "Development Status :: 2 - Pre-Alpha",
+]
+dependencies = [
+    "numpy",
+    "matplotlib",
+    "ngsolve",
+    "mkl",
+    "ipykernel",
+    "webgui_jupyter_widgets",
+]
+
+[project.optional-dependencies]
+legacy_mesh = ["gmsh"]
+notebooks = ["jupyter"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
