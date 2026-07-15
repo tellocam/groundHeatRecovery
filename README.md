@@ -1,5 +1,7 @@
 # groundHeatRecovery
 
+[![ci](https://github.com/tellocam/groundHeatRecovery/actions/workflows/ci.yml/badge.svg)](https://github.com/tellocam/groundHeatRecovery/actions/workflows/ci.yml)
+
 Open-source coupled finite-element model for ground heat recovery with ice formation.
 We solve the Richards equation (variably saturated groundwater flow) coupled to an
 enthalpy-based heat balance with van Genuchten--Clapeyron freezing, for soils containing
@@ -27,8 +29,7 @@ environments (Python locked to 3.12):
 
 ```bash
 mise install
-uv sync --extra legacy_mesh
-uv run jupyter notebook   # or run the scripts below
+uv sync
 ```
 
 Without mise/uv:
@@ -38,7 +39,7 @@ pip install -e .
 ```
 
 NGSolve is pulled from PyPI as a dependency; see the [NGSolve documentation](https://docu.ngsolve.org)
-for platform notes.
+for platform notes. Optional extras: `dev` (adds `pytest` for the test suite).
 
 ## Package layout
 
@@ -56,6 +57,50 @@ for platform notes.
   - `run_3d_helix_freezing.py` 3D embedded horizontal helix; `export_3d_helix_vtu*.py`
     export the solution history to VTU for rendering.
 - `benchmarks/` performance scaling study (`bench_runner.py`, `run_study.py`).
+
+A curated subset of the development notebooks is planned for a future release.
+
+## Reproducing the paper experiments
+
+Each of the three numerical examples in the paper is produced by a runner in `debug/`:
+
+| Paper section | Experiment | Runner |
+|---|---|---|
+| 3.1 | 2D freezing front across two soils | `debug/run_2d_freezing.py` |
+| 3.2 | 3D embedded horizontal helix | `debug/run_3d_helix_freezing.py` |
+| 3.3 | 1D seasonal column (phase-change twin) | `debug/run_1d_seasonal.py` |
+
+```bash
+# 3.3 - 1D seasonal column; --smoke = 150 days, no spin-up (the quick variant)
+uv run python debug/run_1d_seasonal.py --smoke
+uv run python debug/run_1d_seasonal.py --no_pc --smoke     # phase-change-off twin
+
+# 3.1 - 2D freezing front; positional args: t_end[h] h_conv dt_max_ice soil h_top label
+uv run python debug/run_2d_freezing.py 4.0 500 3 sandyloam -2.0 sandyloam
+
+# 3.2 - 3D embedded helix (all flags optional; defaults keep the paper geometry)
+NGS_THREADS=10 uv run python debug/run_3d_helix_freezing.py --t_end_h 0.25 --label sandyloam
+```
+
+Each runner writes its `.npz` (and, for 3D, a `.vol.gz` mesh) artifacts to `debug/output/`
+by default. Set `GHR_OUTDIR` to redirect (thread count via `NGS_THREADS`, default 4). For
+the 3D case, `debug/export_3d_helix_vtu.py` and `export_3d_helix_vtu_full.py` read those
+artifacts back and export VTU for rendering.
+
+Runtimes scale with the simulated duration and mesh: the `--smoke` 1D column is on the order
+of ten to twenty minutes on four threads, whereas the full multi-year columns and longer 3D
+transients used for the paper figures take hours. `debug/run_1d_decade_batch.sh` orchestrates
+the full 1D decade batch.
+
+## Tests
+
+```bash
+uv sync --extra dev
+uv run pytest tests/ -q
+```
+
+The suite is an import-and-assemble smoke check (build a coarse conforming mesh, evaluate the
+constitutive law); it runs on every push via GitHub Actions.
 
 ## License
 

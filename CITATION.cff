@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below (see preferred-citation)."
+title: "groundHeatRecovery: coupled FEM for ground heat recovery with ice formation"
+type: software
+authors:
+  - family-names: "Tello Fachin"
+    given-names: "Camilo"
+    affiliation: "ZHAW Institute of Computational Physics; aramiko GmbH"
+repository-code: "https://github.com/tellocam/groundHeatRecovery"
+license: LGPL-2.1
+version: "1.0.0"
+# DOI (Zenodo) added with the v1.0.0 release.
+# doi: 10.5281/zenodo.XXXXXXX
+preferred-citation:
+  type: conference-paper
+  title: "Coupled Finite Element Modeling of Ground Heat Recovery with Ice Formation"
+  authors:
+    - family-names: "Tello Fachin"
+      given-names: "Camilo"
+    - family-names: "Schranz"
+      given-names: "Franziska"
+    - family-names: "Witzig"
+      given-names: "Andreas"
+  collection-title: "Proceedings of BauSIM 2026"
+  year: 2026

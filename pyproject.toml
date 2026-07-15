@@ -4,17 +4,22 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "local-ngsolve-utils"
-version = "0.1.0"
-description = "Local utilities and constitutive laws for NGSolve experiments."
+version = "1.0.0"
+description = "Coupled FEM for ground heat recovery with ice formation (Richards + enthalpy phase change, conforming 1D-3D pipe coupling, NGSolve)."
 readme = "README.md"
 requires-python = ">=3.12"
 license = { file = "LICENSE" }
-authors = [{ name = "Camilo Tello" }]
-keywords = ["groundwater", "heat-transfer", "ngsolve"]
+authors = [{ name = "Camilo Tello Fachin" }]
+keywords = [
+    "finite-element-method", "ngsolve", "geothermal", "ground-source-heat-pump",
+    "permafrost", "richards-equation", "phase-change", "groundwater", "heat-transfer",
+]
 classifiers = [
     "Programming Language :: Python :: 3",
     "License :: OSI Approved :: GNU Lesser General Public License v2 or later (LGPLv2+)",
-    "Development Status :: 2 - Pre-Alpha",
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Physics",
 ]
 dependencies = [
     "numpy",
@@ -25,9 +30,14 @@ dependencies = [
     "webgui_jupyter_widgets",
 ]
 
+[project.urls]
+Repository = "https://github.com/tellocam/groundHeatRecovery"
+# DOI (Zenodo) added with the v1.0.0 release.
+
 [project.optional-dependencies]
 legacy_mesh = ["gmsh"]
 notebooks = ["jupyter"]
+dev = ["pytest"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
