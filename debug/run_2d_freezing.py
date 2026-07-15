@@ -72,8 +72,8 @@ if len(sys.argv) > 5:
 LABEL = sys.argv[6] if len(sys.argv) > 6 else SOIL
 
 T_RAMP = 300.0
-FIGDIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..",
-                                      "latex", "paper", "figures"))
+from _paths import resolve_figdir
+FIGDIR = resolve_figdir(__file__)
 
 
 def main():

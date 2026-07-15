@@ -31,7 +31,9 @@ import sys
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FIGDIR = os.path.join(HERE, "..", "latex", "paper", "figures")
+sys.path.insert(0, HERE)
+from _paths import resolve_figdir                 # noqa: E402
+FIGDIR = resolve_figdir(__file__)
 
 
 def _fmt(a):

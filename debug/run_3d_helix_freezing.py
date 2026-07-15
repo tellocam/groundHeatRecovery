@@ -51,8 +51,9 @@ from ngsolve import (
 )
 from ngsolve.solvers import Newton
 
+from _paths import resolve_figdir
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-FIGDIR = os.path.join(REPO, "latex", "paper", "figures")
+FIGDIR = resolve_figdir(__file__)
 
 
 def parse_args():

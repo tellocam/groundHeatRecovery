@@ -14,6 +14,11 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."          # repo root (worktree)
 mkdir -p debug/logs
+# Mirror debug/_paths.py resolve_figdir: GHR_OUTDIR wins, else latex/ tree if
+# present (paper checkout), else debug/output (standalone clone).
+if [ -n "${GHR_OUTDIR:-}" ]; then OUTDIR="$GHR_OUTDIR"
+elif [ -d latex ]; then OUTDIR="latex/paper/figures"
+else OUTDIR="debug/output"; fi
 # Parallel overnight layout: the 3 jobs run concurrently at 4 threads each (12
 # cores), leaving 8 cores free for a concurrent 2D run on the same 20-core box.
 # Cap NGSolve, OpenMP and MKL so no single job oversubscribes past its share.
@@ -30,7 +35,7 @@ run () {            # run <label> <extra args...>  -- launches in the background
   echo "[$(date '+%F %T')] START $label : $*"
   ( uv run python debug/run_1d_seasonal.py --days "$DAYS" --spinup_days "$SPIN" \
         --label "$label" "$@" > "debug/logs/decade_${label}.log" 2>&1 \
-    && echo "[$(date '+%F %T')] DONE  $label -> latex/paper/figures/fig_seasonal_data_${label}.npz" \
+    && echo "[$(date '+%F %T')] DONE  $label -> ${OUTDIR}/fig_seasonal_data_${label}.npz" \
     || echo "[$(date '+%F %T')] FAIL  $label (see debug/logs/decade_${label}.log)" ) &
 }
 
@@ -46,6 +51,9 @@ run mixed --scheme mixed  --duty_Wm2 "$DUTY"
 # run primal_duty --scheme primal --duty_Wm2 "$DUTY"
 
 wait                # block until all parallel jobs finish
-echo "[$(date '+%F %T')] ALL DONE. Regenerate figures:"
-echo "  uv run python latex/paper/figures/generate_fig_seasonal.py"
-echo "  uv run python latex/paper/figures/generate_fig_seasonal_showcase.py"
+echo "[$(date '+%F %T')] ALL DONE. Artifacts in ${OUTDIR}/."
+if [ -d latex ]; then
+  echo "Regenerate figures:"
+  echo "  uv run python latex/paper/figures/generate_fig_seasonal.py"
+  echo "  uv run python latex/paper/figures/generate_fig_seasonal_showcase.py"
+fi

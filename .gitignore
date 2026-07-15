@@ -31,6 +31,8 @@ ENV/
 *.npz
 *.vol.gz
 debug/logs/
+debug/output/
+debug/vtk_3d_helix_*/
 
 # Videos and animations
 *.mp4

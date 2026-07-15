@@ -40,7 +40,8 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-FIGDIR = os.path.join(HERE, "..", "latex", "paper", "figures")
+from _paths import resolve_figdir                 # noqa: E402
+FIGDIR = resolve_figdir(__file__)
 
 import helix3d_common as S                         # noqa: E402
 from ngsolve import Mesh, Parameter, GridFunction, L2, H1   # noqa: E402

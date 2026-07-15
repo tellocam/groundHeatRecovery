@@ -54,8 +54,11 @@ from local_ngsolve_utils import (
     SANDY_LOAM_SHARP, SILT_LOAM,
 )
 
-FIGDIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..",
-                                      "latex", "paper", "figures"))
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _paths import resolve_figdir   # noqa: E402
+
+FIGDIR = resolve_figdir(__file__)
 DAY = 86400.0
 TAU = 365.25 * DAY                     # annual period [s]
 SOILS = {"sandyloam": SANDY_LOAM_SHARP, "siltloam": SILT_LOAM}
