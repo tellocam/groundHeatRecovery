@@ -1,6 +1,7 @@
 # groundHeatRecovery
 
 [![ci](https://github.com/tellocam/groundHeatRecovery/actions/workflows/ci.yml/badge.svg)](https://github.com/tellocam/groundHeatRecovery/actions/workflows/ci.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21381614.svg)](https://doi.org/10.5281/zenodo.21381614)
 
 Open-source coupled finite-element model for ground heat recovery with ice formation.
 We solve the Richards equation (variably saturated groundwater flow) coupled to an
@@ -20,7 +21,9 @@ This code accompanies:
 > C. Tello Fachin, F. Schranz, A. Witzig. *Coupled Finite Element Modeling of Ground Heat
 > Recovery with Ice Formation.* BauSIM 2026.
 
-If you use this code, please cite the paper.
+If you use this code, please cite the paper. The software itself is archived on Zenodo
+(concept DOI [10.5281/zenodo.21381614](https://doi.org/10.5281/zenodo.21381614), always
+resolving to the latest release); see [CITATION.cff](CITATION.cff).
 
 ## Installation
 

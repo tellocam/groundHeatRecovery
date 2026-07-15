@@ -32,7 +32,7 @@ dependencies = [
 
 [project.urls]
 Repository = "https://github.com/tellocam/groundHeatRecovery"
-# DOI (Zenodo) added with the v1.0.0 release.
+DOI = "https://doi.org/10.5281/zenodo.21381614"
 
 [project.optional-dependencies]
 legacy_mesh = ["gmsh"]

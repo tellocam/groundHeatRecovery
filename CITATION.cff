@@ -9,8 +9,9 @@ authors:
 repository-code: "https://github.com/tellocam/groundHeatRecovery"
 license: LGPL-2.1
 version: "1.0.0"
-# DOI (Zenodo) added with the v1.0.0 release.
-# doi: 10.5281/zenodo.XXXXXXX
+# Zenodo concept DOI (always resolves to the latest version).
+# v1.0.0 version DOI: 10.5281/zenodo.21381615
+doi: 10.5281/zenodo.21381614
 preferred-citation:
   type: conference-paper
   title: "Coupled Finite Element Modeling of Ground Heat Recovery with Ice Formation"
