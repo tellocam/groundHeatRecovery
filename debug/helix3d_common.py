@@ -29,7 +29,7 @@ It combines three already-validated pieces:
 
 CRITICAL gravity note: we use ez = (0, 0, 1) (z points UP), so the Darcy flux
 q = -K (grad(h) + ez) corresponds to grad(h + z) and gives a hydrostatic profile
-that is wetter at depth -- matching CLAUDE.md and the validated 2D run. The spiral
+that is wetter at depth -- matching the validated 2D run. The spiral
 notebook used ez = (0, 0, -1), which inverts the hydrostatic profile; we do NOT copy
 that sign here.
 """
